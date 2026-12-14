@@ -34,6 +34,9 @@ export function Navbar({ currentPage, setCurrentPage, user, onLogout }) {
         >
           Accueil
         </span>
+          {user && (
+            <>
+
         <span
           onClick={() => setCurrentPage('voitures')}
           style={{
@@ -54,6 +57,8 @@ export function Navbar({ currentPage, setCurrentPage, user, onLogout }) {
         >
           Motos
         </span>
+        </>
+          )}
       </div>
 
       {/* Boutons Auth */}
