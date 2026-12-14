@@ -1,0 +1,139 @@
+import { useState, useEffect } from 'react';
+import { Navbar } from './Navbar';
+import { ImageSpa } from './ImageSpa';
+import Login from './Login';
+import Register from './Register';
+import api from './api/api';
+import { getUsers } from './api/users';
+import Profile from './Profile';
+
+function App() {
+  const [currentPage, setCurrentPage] = useState('accueil');
+  const [user, setUser] = useState(null);
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    const fetchUsers = async () => {
+      if (!user || user.role !== 'admin') {
+        setUsers([]);
+        return;
+      }
+      try {
+        const data = await getUsers();
+        setUsers(data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fetchUsers();
+  }, [user]);
+
+  const handleLoginSuccess = (loggedUser) => {
+    setUser(loggedUser);
+    setCurrentPage('accueil');
+  };
+
+  const handleLogout = async () => {
+    try {
+      await api.post('/users/logout');
+      setUser(null);
+      setUsers([]);
+      setCurrentPage('accueil');
+    } catch (err) {
+      console.error('Erreur lors de la déconnexion:', err);
+    }
+  };
+
+  return (
+    <>
+      <Navbar
+        currentPage={currentPage}
+        setCurrentPage={setCurrentPage}
+        user={user}
+        onLogout={handleLogout}
+      />
+
+      {currentPage === 'accueil' && (
+        <ImageSpa title={user ? `Hello ${user.name}` : 'Hello'}>
+          {user?.role === 'admin' && users.length > 0 && (
+            <div style={{
+              backgroundColor: 'rgba(23, 23, 23, 0.9)',
+              border: '1px solid #262626',
+              borderRadius: '8px',
+              padding: '20px',
+              maxWidth: '500px',
+              marginTop: '20px'
+            }}>
+              <h3 style={{ color: '#84cc16', marginTop: 0 }}>
+                Utilisateurs inscrits (Admin)
+              </h3>
+              <ul>
+                {users.map((u) => (
+                  <li key={u.id}>
+                    {u.name} — {u.email} ({u.role})
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </ImageSpa>
+      )}
+
+      {currentPage === 'connexion' && (
+        <ImageSpa title="Connexion">
+          <div style={{
+            backgroundColor: 'rgba(23, 23, 23, 0.92)',
+            border: '1px solid #262626',
+            borderRadius: '8px',
+            padding: '24px',
+            maxWidth: '420px'
+          }}>
+            <Login setUser={handleLoginSuccess} />
+          </div>
+        </ImageSpa>
+      )}
+
+      {currentPage === 'inscription' && (
+        <ImageSpa title="Inscription">
+          <div style={{
+            backgroundColor: 'rgba(23, 23, 23, 0.92)',
+            border: '1px solid #262626',
+            borderRadius: '8px',
+            padding: '24px',
+            maxWidth: '420px'
+          }}>
+            <Register onSuccess={() => setCurrentPage('connexion')} />
+          </div>
+        </ImageSpa>
+      )}
+
+      {currentPage === 'voitures' && (
+        <ImageSpa title="Voitures">
+          <p>Collection des voitures</p>
+        </ImageSpa>
+      )}
+
+      {currentPage === 'motos' && (
+        <ImageSpa title="Motos">
+          <p>Collection des motos</p>
+        </ImageSpa>
+      )}
+
+      {currentPage === 'profil' && user && (
+        <ImageSpa title="Mon profil">
+          <div style={{
+            backgroundColor: 'rgba(23, 23, 23, 0.92)',
+            border: '1px solid #262626',
+            borderRadius: '8px',
+            padding: '24px',
+            maxWidth: '420px'
+          }}>
+            <Profile user={user} setUser={setUser} />
+          </div>
+        </ImageSpa>
+      )}
+    </>
+  );
+}
+
+export default App;
