@@ -6,10 +6,14 @@ import Register from './Register';
 import api from './api/api';
 import { getUsers } from './api/users';
 import Profile from './Profile';
+import BikesPage from './BikesPage';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('accueil');
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => {
+    const savedUser = localStorage.getItem('user');
+    return savedUser ? JSON.parse(savedUser) : null;
+  });
   const [users, setUsers] = useState([]);
 
   useEffect(() => {
@@ -23,24 +27,36 @@ function App() {
         setUsers(data);
       } catch (err) {
         console.error(err);
+        if (err.response?.status === 401) {
+          localStorage.removeItem('user');
+          setUser(null);
+        }
       }
     };
     fetchUsers();
   }, [user]);
 
   const handleLoginSuccess = (loggedUser) => {
+    localStorage.setItem('user', JSON.stringify(loggedUser));
     setUser(loggedUser);
     setCurrentPage('accueil');
+  };
+
+  const handleUpdateUser = (updatedUser) => {
+    localStorage.setItem('user', JSON.stringify(updatedUser));
+    setUser(updatedUser);
   };
 
   const handleLogout = async () => {
     try {
       await api.post('/users/logout');
+    } catch (err) {
+      console.error('Erreur lors de la déconnexion:', err);
+    } finally {
+      localStorage.removeItem('user');
       setUser(null);
       setUsers([]);
       setCurrentPage('accueil');
-    } catch (err) {
-      console.error('Erreur lors de la déconnexion:', err);
     }
   };
 
@@ -115,7 +131,7 @@ function App() {
 
       {currentPage === 'motos' && (
         <ImageSpa title="Motos">
-          <p>Collection des motos</p>
+          <BikesPage />
         </ImageSpa>
       )}
 
@@ -128,7 +144,7 @@ function App() {
             padding: '24px',
             maxWidth: '420px'
           }}>
-            <Profile user={user} setUser={setUser} />
+            <Profile user={user} setUser={handleUpdateUser} />
           </div>
         </ImageSpa>
       )}
