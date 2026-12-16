@@ -6,6 +6,7 @@ import Register from './Register';
 import api from './api/api';
 import { getUsers } from './api/users';
 import Profile from './Profile';
+import BikesPage from './BikesPage';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('accueil');
@@ -115,7 +116,7 @@ function App() {
 
       {currentPage === 'motos' && (
         <ImageSpa title="Motos">
-          <p>Collection des motos</p>
+          <BikesPage />
         </ImageSpa>
       )}
 
