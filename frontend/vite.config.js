@@ -1,15 +1,17 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
+const frontendPort = Number(process.env.FRONTEND_PORT) || 5173;
+
 export default defineConfig({
   base: "/",
 
   plugins: [react()],
   server: {
-    port: 5174,
+    port: frontendPort,
     strictPort: true,
     host: true,
-    origin: "http://0.0.0.0:5174",
+    origin: `http://0.0.0.0:${frontendPort}`,
     mimeTypes: {
       '.js': 'application/javascript'
     },
