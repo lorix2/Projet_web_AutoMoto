@@ -5,7 +5,6 @@ import Login from './Login';
 import Register from './Register';
 import api from './api/api';
 import Profile from './Profile';
-import BikesPage from './BikesPage';
 import { getUsers, updateUserRole } from './api/users';
 
 
@@ -178,7 +177,7 @@ function App() {
 
       {currentPage === 'motos' && (
         <ImageSpa title="Motos">
-          <BikesPage />
+         <p>Collection des Motos</p>
         </ImageSpa>
       )}
 
