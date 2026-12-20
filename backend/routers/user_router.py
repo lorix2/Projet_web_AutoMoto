@@ -1,13 +1,14 @@
 from fastapi import APIRouter, Depends, Response, HTTPException, status
 from sqlalchemy.orm import Session
-from ..schemas.user import UserRead, UserCreate, UserLogin, UserUpdate, UserLogin
+from ..schemas.user import UserRead, UserCreate, UserLogin, UserUpdate, UserLogin, UserRoleUpdate
 from ..services.user_services import (
     get_all_users,
     get_user,
     create_user,
     modify_user,
     delete_user,
-    authenticate_user
+    authenticate_user,
+    update_user_role
 )
 from ..db import get_db
 from ..auth import create_access_token, verify_current_user, is_admin
@@ -119,3 +120,15 @@ def login(response: Response, user: UserLogin, db: Session = Depends(get_db)):
 def logout(response: Response):
     response.delete_cookie("access_token")
     return {"message": "Déconnecté avec succès"}
+
+@router.put("/{user_id}/role")
+def change_user_role(
+    user_id: int,
+    role_data: UserRoleUpdate,
+    db: Session = Depends(get_db),
+    admin_id: int = Depends(is_admin),
+):
+    updated = update_user_role(db, user_id, role_data.role)
+    if not updated:
+        raise HTTPException(status_code=400, detail="Utilisateur introuvable ou rôle invalide")
+    return updated

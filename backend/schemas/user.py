@@ -25,3 +25,6 @@ class UserRead(BaseModel):
 class UserLogin(BaseModel):
     email: str
     password: str
+
+class UserRoleUpdate(BaseModel):
+    role: str

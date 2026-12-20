@@ -48,3 +48,16 @@ def authenticate_user(db: Session, email: str, password: str):
     if not verify_password(password, user.password):
         return None
     return user
+
+def update_user_role(db: Session, user_id: int, new_role: str):
+    if new_role not in ("user", "admin"):
+        return None
+    user_db = db.query(User).filter(User.id == user_id).first()
+    if not user_db:
+        return None
+    if user_db.email == "admin@automoto.be" and new_role != "admin":
+        return None
+    user_db.role = new_role
+    db.commit()
+    db.refresh(user_db)
+    return user_db
