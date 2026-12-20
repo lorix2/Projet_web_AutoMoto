@@ -4,9 +4,10 @@ import { ImageSpa } from './ImageSpa';
 import Login from './Login';
 import Register from './Register';
 import api from './api/api';
-import { getUsers } from './api/users';
 import Profile from './Profile';
 import BikesPage from './BikesPage';
+import { getUsers, updateUserRole } from './api/users';
+
 
 function App() {
   const [currentPage, setCurrentPage] = useState('accueil');
@@ -60,6 +61,21 @@ function App() {
     }
   };
 
+    const handleToggleRole = async (targetUser) => {
+    const newRole = targetUser.role === 'admin' ? 'user' : 'admin';
+    try {
+      await updateUserRole(targetUser.id, newRole);
+      setUsers((prev) =>
+        prev.map((u) => (u.id === targetUser.id ? { ...u, role: newRole } : u))
+      );
+    } catch (err) {
+      console.error('Erreur changement de rôle:', err);
+    }
+  };
+
+
+  
+
   return (
     <>
       <Navbar
@@ -83,13 +99,44 @@ function App() {
               <h3 style={{ color: '#84cc16', marginTop: 0 }}>
                 Utilisateurs inscrits (Admin)
               </h3>
-              <ul>
-                {users.map((u) => (
-                  <li key={u.id}>
-                    {u.name} — {u.email} ({u.role})
-                  </li>
-                ))}
-              </ul>
+              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+  {users.map((u) => (
+    <li
+      key={u.id}
+      style={{
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        gap: '12px',
+        paddingBottom: '8px',
+        borderBottom: '1px solid #262626',
+      }}
+    >
+      <span>
+        {u.name} — {u.email} (<strong style={{ color: u.role === 'admin' ? '#84cc16' : '#a3a3a3' }}>{u.role}</strong>)
+      </span>
+
+      {u.id !== user.id && u.email !== 'admin@automoto.be' && (
+        <button
+          onClick={() => handleToggleRole(u)}
+          style={{
+            padding: '4px 10px',
+            borderRadius: '6px',
+            border: '1px solid #84cc16',
+            backgroundColor: u.role === 'admin' ? 'transparent' : '#84cc16',
+            color: u.role === 'admin' ? '#84cc16' : '#0f172a',
+            fontWeight: '600',
+            fontSize: '0.8rem',
+            cursor: 'pointer',
+          }}
+        >
+          {u.role === 'admin' ? 'Rétrograder user' : 'Passer admin'}
+        </button>
+      )}
+    </li>
+  ))}
+</ul>
+
             </div>
           )}
         </ImageSpa>

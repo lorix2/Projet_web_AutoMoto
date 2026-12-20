@@ -24,3 +24,8 @@ export const createUserByAdmin = async (userData) => {
   const response = await api.post("/users/admin", userData);
   return response.data;
 };
+
+export const updateUserRole = async (userId, role) => {
+  const response = await api.put(`/users/${userId}/role`, { role });
+  return response.data;
+};
