@@ -59,10 +59,9 @@ function Login({ setUser }) {
             required
           />
         </div>
-
-        <button type="submit" disabled={loading}>
-          {loading ? "Connexion..." : "Se connecter"}
-        </button>
+            <button type="submit" disabled={loading}>
+              <span>{loading ? "Connexion..." : "Se connecter"}</span>
+            </button>
       </form>
     </div>
   );

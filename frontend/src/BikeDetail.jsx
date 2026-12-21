@@ -26,9 +26,9 @@ export function BikeDetail({ bike, onBack }) {
             <strong>Année :</strong> {bike.year}
           </p>
         )}
-        {bike.engine && (
+        {bike.cylindree && (
           <p>
-            <strong>Cylindrée :</strong> {bike.engine} cc
+            <strong>Cylindrée :</strong> {bike.cylindree} cc
           </p>
         )}
         {bike.description && (

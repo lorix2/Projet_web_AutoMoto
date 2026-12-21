@@ -1,0 +1,52 @@
+.add-bike-card {
+  margin-bottom: 28px;
+}
+
+.add-bike-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.add-bike-title {
+  color: var(--accent);
+  margin: 0;
+}
+
+.add-bike-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.add-bike-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.add-bike-group label {
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.add-bike-group input,
+.add-bike-group textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: inherit;
+}
+
+.add-bike-full {
+  grid-column: 1 / -1;
+}
+
+.add-bike-submit {
+  margin-top: 8px;
+  align-self: flex-start;
+}

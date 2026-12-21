@@ -17,10 +17,16 @@ import './styles/App.css';
 function App() {
   // 1. États globaux de l'application
   const [currentPage, setCurrentPage] = useState('accueil');
-  const [user, setUser] = useState(() => {
-    const savedUser = localStorage.getItem('user');
-    return savedUser ? JSON.parse(savedUser) : null;
-  });
+const [user, setUser] = useState(() => {
+  try {
+    const saved = localStorage.getItem("user");
+    return saved && saved !== "undefined" ? JSON.parse(saved) : null;
+  } catch {
+    localStorage.removeItem("user");
+    return null;
+  }
+});
+
   const [users, setUsers] = useState([]);
   const [adminError, setAdminError] = useState('');
 
@@ -139,7 +145,7 @@ function App() {
 
       {currentPage === 'motos' && (
         <ImageSpa title="Motos">
-          <BikesPage />
+          <BikesPage user={user}/>
         </ImageSpa>
       )}
 
