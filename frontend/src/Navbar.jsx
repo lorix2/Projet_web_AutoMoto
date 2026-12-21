@@ -1,125 +1,60 @@
-import React from 'react';
+import './styles/Navbar.css';
 
-export function Navbar({ currentPage, setCurrentPage, user, onLogout }) {
+export function Navbar({ currentPage, setCurrentPage, user, onLogout, theme, onToggleTheme }) {
   return (
-    <nav style={{
-      position: 'sticky',
-      top: 0,
-      zIndex: 50,
-      backgroundColor: '#171717',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      padding: '16px 32px',
-      borderBottom: '1px solid #262626',
-      color: '#ffffff'
-    }}>
-      {/* Logo */}
-      <div
-        onClick={() => setCurrentPage('accueil')}
-        style={{ fontSize: '20px', fontWeight: 'bold', cursor: 'pointer' }}
-      >
-        Auto<span style={{ color: '#84cc16' }}>Moto</span>
+    <nav className="navbar">
+      <div className="navbar-logo" onClick={() => setCurrentPage('accueil')}>
+        Auto<span>Moto</span>
       </div>
 
-      {/* Liens de navigation */}
-      <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
+      <div className="navbar-links">
         <span
           onClick={() => setCurrentPage('accueil')}
-          style={{
-            cursor: 'pointer',
-            fontWeight: currentPage === 'accueil' ? '600' : '400',
-            color: currentPage === 'accueil' ? '#84cc16' : '#a3a3a3'
-          }}
+          className={`nav-link ${currentPage === 'accueil' ? 'active' : ''}`}
         >
           Accueil
         </span>
-          {user && (
-            <>
 
-        <span
-          onClick={() => setCurrentPage('voitures')}
-          style={{
-            cursor: 'pointer',
-            fontWeight: currentPage === 'voitures' ? '600' : '400',
-            color: currentPage === 'voitures' ? '#84cc16' : '#a3a3a3'
-          }}
-        >
-          Voitures
-        </span>
-        <span
-          onClick={() => setCurrentPage('motos')}
-          style={{
-            cursor: 'pointer',
-            fontWeight: currentPage === 'motos' ? '600' : '400',
-            color: currentPage === 'motos' ? '#84cc16' : '#a3a3a3'
-          }}
-        >
-          Motos
-        </span>
-        </>
-          )}
+        {user && (
+          <>
+            <span
+              onClick={() => setCurrentPage('voitures')}
+              className={`nav-link ${currentPage === 'voitures' ? 'active' : ''}`}
+            >
+              Voitures
+            </span>
+            <span
+              onClick={() => setCurrentPage('motos')}
+              className={`nav-link ${currentPage === 'motos' ? 'active' : ''}`}
+            >
+              Motos
+            </span>
+          </>
+        )}
       </div>
 
-      {/* Boutons Auth */}
-      <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+      <div className="navbar-actions">
+       
+
         {user ? (
           <>
             <span
               onClick={() => setCurrentPage('profil')}
               title="Modifier mon profil"
-              style={{
-                color: currentPage === 'profil' ? '#84cc16' : '#e5e5e5',
-                fontSize: '14px',
-                fontWeight: '600',
-                cursor: 'pointer',
-                textDecoration: 'underline',
-                textUnderlineOffset: '4px'
-              }}
+              className={`nav-profile ${currentPage === 'profil' ? 'active' : ''}`}
             >
-              {user?.name} ({user?.role})
+              {user.name} ({user.role})
             </span>
-            <button
-              onClick={onLogout}
-              style={{
-                backgroundColor: 'transparent',
-                border: '1px solid #a3a3a3',
-                color: '#ffffff',
-                padding: '8px 16px',
-                borderRadius: '6px',
-                cursor: 'pointer'
-              }}
-            >
+            <button className="secondary" onClick={onLogout}>
               Déconnexion
             </button>
           </>
         ) : (
           <>
-            <button
-              onClick={() => setCurrentPage('connexion')}
-              style={{
-                backgroundColor: 'transparent',
-                border: '1px solid #a3a3a3',
-                color: '#ffffff',
-                padding: '8px 16px',
-                borderRadius: '6px',
-                cursor: 'pointer'
-              }}
-            >
+            <button className="secondary" onClick={() => setCurrentPage('connexion')}>
               Connexion
             </button>
-            <button
-              onClick={() => setCurrentPage('inscription')}
-              style={{
-                backgroundColor: '#84cc16',
-                border: 'none',
-                color: '#0f172a',
-                fontWeight: 'bold',
-                padding: '8px 16px',
-                borderRadius: '6px',
-                cursor: 'pointer'
-              }}
-            >
+            <button onClick={() => setCurrentPage('inscription')}>
               Inscription
             </button>
           </>

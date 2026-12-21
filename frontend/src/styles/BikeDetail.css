@@ -1,0 +1,39 @@
+.bike-detail-card {
+  margin-top: 20px;
+}
+
+.bike-detail-back {
+  margin-bottom: 16px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+}
+
+.bike-detail-image {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.bike-detail-title {
+  color: var(--accent);
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.bike-detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bike-detail-info p {
+  margin: 0;
+  color: var(--text-main);
+}
+
+.bike-detail-description {
+  color: var(--text-muted);
+  line-height: 1.5;
+}

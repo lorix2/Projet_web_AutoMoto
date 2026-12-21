@@ -1,0 +1,50 @@
+.profile-container {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.profile-title {
+  margin-top: 0;
+  color: var(--accent);
+}
+
+.profile-role {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.profile-role strong {
+  color: var(--accent);
+}
+
+.success-text {
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.profile-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.profile-group label {
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.profile-hint {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.profile-group input {
+  width: 100%;
+}
+
+.profile-submit {
+  width: 100%;
+  margin-top: 6px;
+}

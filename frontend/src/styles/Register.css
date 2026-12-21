@@ -1,0 +1,30 @@
+.register-container {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.register-title {
+  margin-top: 0;
+  color: var(--accent);
+}
+
+.register-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.register-group label {
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.register-group input {
+  width: 100%;
+}
+
+.register-submit {
+  width: 100%;
+  margin-top: 8px;
+}

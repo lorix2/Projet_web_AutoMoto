@@ -1,5 +1,6 @@
 import { useState } from "react";
 import api from "./api/api";
+import "./styles/Login.css";
 
 function Login({ setUser }) {
   const [email, setEmail] = useState("");
@@ -13,8 +14,8 @@ function Login({ setUser }) {
     setLoading(true);
 
     const payload = {
-      email: email,
-      password: password,
+      email,
+      password,
     };
 
     try {
@@ -31,15 +32,13 @@ function Login({ setUser }) {
   };
 
   return (
-    <div style={{ maxWidth: "400px", margin: "2rem auto" }}>
-      <h2>Connexion</h2>
+    <div className="login-container">
+      <h2 className="login-title">Connexion</h2>
 
-      {error && (
-        <p style={{ color: "red", marginBottom: "1rem" }}>{error}</p>
-      )}
+      {error && <p className="error-text">{error}</p>}
 
       <form onSubmit={onLogin}>
-        <div style={{ marginBottom: "1rem" }}>
+        <div className="form-group">
           <label htmlFor="email">Email :</label>
           <input
             id="email"
@@ -47,11 +46,10 @@ function Login({ setUser }) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            style={{ display: "block", width: "100%", padding: "0.5rem" }}
           />
         </div>
 
-        <div style={{ marginBottom: "1rem" }}>
+        <div className="form-group">
           <label htmlFor="password">Mot de passe :</label>
           <input
             id="password"
@@ -59,7 +57,6 @@ function Login({ setUser }) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            style={{ display: "block", width: "100%", padding: "0.5rem" }}
           />
         </div>
 
